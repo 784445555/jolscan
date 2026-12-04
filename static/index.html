@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JolScan — ЖИ арқылы жолдарды бақылау</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">JolScan</span><span class="tag">ЖИ арқылы жолдар мен жылу желілерін бақылау</span></div>
+  <div id="model-status" class="pill">ЖИ моделі тексерілуде…</div>
+</header>
+
+<main>
+  <aside>
+    <nav class="tabs">
+      <button data-tab="analyze" class="active">Талдау</button>
+      <button data-tab="list">Ақаулар <span id="count-badge" class="badge">0</span></button>
+      <button data-tab="stats">Статистика</button>
+    </nav>
+
+    <!-- ===== Analyze ===== -->
+    <section id="tab-analyze" class="tab active">
+      <label class="field">Дерек көзі
+        <select id="source"></select>
+      </label>
+
+      <div class="seg" id="mode">
+        <button data-mode="photo" class="active">Фото</button>
+        <button data-mode="video">Бейне</button>
+        <button data-mode="manual">Қолмен</button>
+      </div>
+
+      <div class="mode-panel" data-panel="photo">
+        <p class="hint">Бір не бірнеше фото жүктеңіз. Фотода GPS болса, орны автоматты алынады, болмаса картадан нүкте таңдаңыз.</p>
+        <input type="file" id="photo-files" accept="image/*" multiple>
+      </div>
+
+      <div class="mode-panel hidden" data-panel="video">
+        <p class="hint">Бейнетіркегіш жазбасын жүктеңіз. Картада көліктің маршрутын басынан аяғына дейін нүктелермен белгілеңіз: кадрлардың орны маршрут бойымен есептеледі.</p>
+        <input type="file" id="video-file" accept="video/*">
+        <label class="field inline">Әр <input type="number" id="every" value="1" min="0.2" step="0.2"> секунд сайын кадр</label>
+        <button class="ghost" id="clear-route">Маршрутты тазалау</button>
+      </div>
+
+      <div class="mode-panel hidden" data-panel="manual">
+        <p class="hint">Тұрғын хабарламасы: картадан нүкте таңдап, ақау түрін көрсетіңіз.</p>
+        <label class="field">Ақау түрі <select id="m-cls"></select></label>
+        <label class="field">Қауіп деңгейі
+          <select id="m-sev"><option value="low">Төмен</option><option value="medium" selected>Орташа</option><option value="high">Жоғары</option></select>
+        </label>
+        <label class="field">Ескертпе <input id="m-note" placeholder="Мысалы: аялдама жанында"></label>
+        <label class="field">Фото (міндетті емес) <input type="file" id="m-photo" accept="image/*"></label>
+      </div>
+
+      <div id="loc" class="loc">Орын: картадан таңдалмаған</div>
+      <button class="primary" id="run">Талдау</button>
+      <div id="result"></div>
+    </section>
+
+    <!-- ===== List ===== -->
+    <section id="tab-list" class="tab">
+      <div class="filters">
+        <select id="f-status"><option value="">Барлық мәртебе</option><option value="new">Жаңа</option><option value="sent">Жіберілді</option><option value="fixed">Жөнделді</option></select>
+        <select id="f-cls"><option value="">Барлық түр</option></select>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <!-- ===== Stats ===== -->
+    <section id="tab-stats" class="tab"><div id="stats"></div></section>
+  </aside>
+
+  <div id="map"></div>
+</main>
+
+<dialog id="appeal">
+  <h3>Әкімдікке өтінім</h3>
+  <img id="appeal-img" alt="">
+  <pre id="appeal-text"></pre>
+  <div class="row">
+    <button class="primary" id="appeal-copy">Көшіру</button>
+    <button class="ghost" id="appeal-print">Басып шығару</button>
+    <button class="ghost" id="appeal-sent">Жіберілді деп белгілеу</button>
+    <button class="ghost" id="appeal-close">Жабу</button>
+  </div>
+</dialog>
+
+<input type="file" id="verify-file" accept="image/*" hidden>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
