@@ -178,7 +178,7 @@ async function renderStats() {
       <div><b>${s.total}</b><span>барлық ақау</span></div>
       <div><b>${open}</b><span>ашық өтінім</span></div>
       <div><b>${s.sightings}</b><span>барлық тіркелу</span></div>
-      <div><b>${s.avg_fix_hours ?? "—"}</b><span>жөндеудің орташа уақыты, сағат</span></div>
+      <div><b>${s.avg_fix_hours == null ? "—" : s.avg_fix_hours < 1 ? "&lt;1" : s.avg_fix_hours}</b><span>жөндеудің орташа уақыты, сағат</span></div>
     </div>
     <div class="bars">
       ${bars("Ақау түрі бойынша", s.by_class, LABELS)}

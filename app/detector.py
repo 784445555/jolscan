@@ -71,6 +71,7 @@ class Detector:
             self.model_name = weights[0].name
             self.class_map = {i: map_class(n) for i, n in self.model.names.items()}
             self.error = None
+            self.model.predict(np.zeros((640, 640, 3), np.uint8), verbose=False)  # warm-up: first real call is fast
         except Exception as e:  # keep the app usable without a model
             self.model, self.error = None, f"Модель жүктелмеді: {e}"
 
